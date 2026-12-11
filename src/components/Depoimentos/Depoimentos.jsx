@@ -20,7 +20,7 @@ function Depoimentos() {
                     {testimonialsData[selected].review}
                 </motion.span>
                 <span>
-                    <span style={{color: 'var(--orange'}}>
+                    <span style={{color: 'var(--orange)'}}>
                         {testimonialsData[selected].name}
                     </span>{" "}
                     - {testimonialsData[selected].status}
