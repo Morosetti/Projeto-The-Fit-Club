@@ -8,6 +8,7 @@ import Calories from "../../assets/calories.png"
 import { motion } from 'framer-motion'
 import NumberCounter from 'number-counter'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import { scrollTo } from '../../utils/scrollTo'
 
 function Hero() {
   const transition = {type: 'spring', duration: 3};
@@ -49,12 +50,12 @@ function Hero() {
               </div>
             </div>
             <div className="hero-buttons">
-              <button className="btn">Comece já</button>
-              <button className="btn">Saiba mais</button>
+              <button className="btn" onClick={() => scrollTo('join-us')}>Comece já</button>
+              <button className="btn" onClick={() => scrollTo('programs')}>Saiba mais</button>
             </div>
         </div>
         <div className="direita-h">
-          <button className="btn">Junte-se já</button>
+          <button className="btn" onClick={() => scrollTo('join-us')}>Junte-se já</button>
 
           <motion.div initial={{right: '-1rem'}} whileInView={{right: '4rem'}} transition={transition} className="heart-rate">
             <img src={Heart} alt="" />

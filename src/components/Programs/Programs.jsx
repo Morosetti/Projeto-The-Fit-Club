@@ -2,6 +2,7 @@ import React from 'react'
 import './Programs.css'
 import {programsData} from '../../data/programsData'
 import RightArrow from '../../assets/rightArrow.png'
+import { scrollTo } from '../../utils/scrollTo'
 
 
 export const Programs = () => {
@@ -15,7 +16,7 @@ export const Programs = () => {
 
         <div className="program-categories">
           {programsData.map((program)=>(
-            <div className="category">
+            <div className="category" onClick={() => scrollTo('join-us')}>
               {program.image}
               <span>{program.heading}</span>
               <span>{program.details}</span>

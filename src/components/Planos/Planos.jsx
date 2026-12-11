@@ -2,6 +2,7 @@ import React from 'react';
 import './Planos.css';
 import {plansData} from '../../data/plansData'
 import whiteTick from '../../assets/whiteTick.png'
+import { scrollTo } from '../../utils/scrollTo'
 
 function Planos() {
     return (
@@ -33,7 +34,7 @@ function Planos() {
                         <div>
                             <span>Veja mais beneficios</span>
                         </div>
-                        <button className="btn">Inscreva-se já</button>
+                        <button className="btn" onClick={() => scrollTo('join-us')}>Inscreva-se já</button>
                     </div>
                     
                 ))}
