@@ -11,3 +11,10 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* O .App usa mix-blend-mode: overlay. Sem isolar, ele se mistura com o fundo
+   da página, e um fundo escuro (modo escuro do navegador ou extensões como o
+   Dark Reader) escurece o site inteiro. */
+#root {
+  isolation: isolate;
+}
