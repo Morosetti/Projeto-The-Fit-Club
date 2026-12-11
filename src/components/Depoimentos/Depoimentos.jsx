@@ -3,11 +3,13 @@ import './Depoimentos.css'
 import {testimonialsData} from '../../data/testimonialsData'
 import leftArrow from '../../assets/leftArrow.png'
 import rightArrow from '../../assets/rightArrow.png'
-import {motion} from 'framer-motion'
+import {AnimatePresence, motion} from 'framer-motion'
 
 function Depoimentos() {
 
     const transition = { type: 'spring', duration: 3};
+    // Saída curta: com exitBeforeEnter o próximo depoimento só entra depois que o atual sai
+    const exit = { opacity: 0, x: -100, transition: { duration: 0.4 } };
     const [selected, setSelected] = useState(0);
     const tLength = testimonialsData.length;
     return (
@@ -16,9 +18,11 @@ function Depoimentos() {
                 <span>Depoimentos</span>
                 <span className='stroke-text'>Opiniões</span>
                 <span>dos nossos clientes</span>
-                <motion.span key={selected} initial={{opacity: 0, x: 100}} animate={{opacity: 1, x: 0}} exit={{opacity: 0, x: -100}} transition={transition}>
-                    {testimonialsData[selected].review}
-                </motion.span>
+                <AnimatePresence exitBeforeEnter>
+                    <motion.span key={selected} initial={{opacity: 0, x: 100}} animate={{opacity: 1, x: 0}} exit={exit} transition={transition}>
+                        {testimonialsData[selected].review}
+                    </motion.span>
+                </AnimatePresence>
                 <span>
                     <span style={{color: 'var(--orange)'}}>
                         {testimonialsData[selected].name}
@@ -30,7 +34,9 @@ function Depoimentos() {
                 <motion.div initial={{opacity: 0, x: -100}} transition={{...transition, duration: 2}} whileInView={{opacity: 1, x: 0}}></motion.div>
                 <motion.div initial={{opacity: 0, x: 100}} transition={{...transition, duration: 2}} whileInView={{opacity: 1, x: 0}}></motion.div>
                 
-                <motion.img key={selected} initial={{opacity: 0, x: 100}} animate={{opacity: 1, x: 0}} exit={{opacity: 0, x: -100}} transition={transition} src={testimonialsData[selected].image} alt="" />
+                <AnimatePresence exitBeforeEnter>
+                    <motion.img key={selected} initial={{opacity: 0, x: 100}} animate={{opacity: 1, x: 0}} exit={exit} transition={transition} src={testimonialsData[selected].image} alt="" />
+                </AnimatePresence>
                 <div className="flecha">
                     <img 
                     onClick={() => {
