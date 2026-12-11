@@ -39,18 +39,10 @@ function Depoimentos() {
                 </AnimatePresence>
                 <div className="flecha">
                     <img 
-                    onClick={() => {
-                        selected === 0
-                            ? setSelected (tLength - 1)
-                            : setSelected ((prev) => prev - 1);
-                    }}
+                    onClick={() => setSelected((prev) => (prev - 1 + tLength) % tLength)}
                     src={leftArrow} alt="" />
-                    <img 
-                    onClick={() => {
-                        selected === tLength - 1
-                            ? setSelected (0)
-                            : setSelected ((prev) => prev + 1);
-                    }}
+                    <img
+                    onClick={() => setSelected((prev) => (prev + 1) % tLength)}
                     src={rightArrow} alt="" />
                 </div>
             </div>
