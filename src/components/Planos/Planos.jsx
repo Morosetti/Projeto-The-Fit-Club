@@ -5,7 +5,7 @@ import whiteTick from '../../assets/whiteTick.png'
 
 function Planos() {
     return (
-        <div className='planos-container'>
+        <div className='planos-container' id='planos'>
             <div className="blur planos-blur-1"></div>
             <div className="blur planos-blur-2"></div>
             <div className="programs-header" style={{ gap: '2rem' }}>

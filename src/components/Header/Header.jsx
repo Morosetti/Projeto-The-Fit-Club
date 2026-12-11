@@ -24,11 +24,11 @@ const Header = () => {
           </div>
         ) : ( 
           <ul className='header-menu'>
-            <li><Link onClick={()=>setMenuOpened(false)} activeClass='active' to='home' span={true} smooth={true}>Home</Link></li>
-            <li><Link onClick={()=>setMenuOpened(false)} to='programs' span={true} smooth={true}>Programas</Link></li>
-            <li><Link onClick={()=>setMenuOpened(false)} to='Motivos' span={true} smooth={true}>Porque nós?</Link></li>
-            <li><Link onClick={()=>setMenuOpened(false)} to='planos' span={true} smooth={true}>Planos</Link></li>
-            <li><Link onClick={()=>setMenuOpened(false)} to='Depoimentos' span={true} smooth={true}>Depoimentos</Link></li>
+            <li><Link onClick={()=>setMenuOpened(false)} activeClass='active' to='home' spy={true} smooth={true}>Home</Link></li>
+            <li><Link onClick={()=>setMenuOpened(false)} to='programs' spy={true} smooth={true}>Programas</Link></li>
+            <li><Link onClick={()=>setMenuOpened(false)} to='motivos' spy={true} smooth={true}>Porque nós?</Link></li>
+            <li><Link onClick={()=>setMenuOpened(false)} to='planos' spy={true} smooth={true}>Planos</Link></li>
+            <li><Link onClick={()=>setMenuOpened(false)} to='depoimentos' spy={true} smooth={true}>Depoimentos</Link></li>
         </ul>
         )}
         

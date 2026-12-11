@@ -11,7 +11,7 @@ function Depoimentos() {
     const [selected, setSelected] = useState(0);
     const tLength = testimonialsData.length;
     return (
-        <div className="Depoimentos">
+        <div className="Depoimentos" id="depoimentos">
             <div className="esquerda-e">
                 <span>Depoimentos</span>
                 <span className='stroke-text'>Opiniões</span>
