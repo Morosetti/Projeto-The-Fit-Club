@@ -17,7 +17,7 @@ function Depoimentos() {
                 <span className='stroke-text'>Opiniões</span>
                 <span>dos nossos clientes</span>
                 <motion.span key={selected} initial={{opacity: 0, x: 100}} animate={{opacity: 1, x: 0}} exit={{opacity: 0, x: -100}} transition={transition}>
-                    {testimonialsData[0].review}
+                    {testimonialsData[selected].review}
                 </motion.span>
                 <span>
                     <span style={{color: 'var(--orange'}}>
